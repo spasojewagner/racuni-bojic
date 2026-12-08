@@ -1,0 +1,39 @@
+{
+  // Terminal → Run Build Task (Ctrl+Shift+B) pokreće aplikaciju.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Instaliraj pakete",
+      "type": "npm",
+      "script": "install",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Pokreni aplikaciju",
+      "detail": "npm install, pa npm run dev",
+      "type": "npm",
+      "script": "dev",
+      "dependsOn": ["Instaliraj pakete"],
+      "dependsOrder": "sequence",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Testovi",
+      "type": "npm",
+      "script": "test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Napravi Setup.exe za prijatelja",
+      "detail": "npm run build:win → folder dist",
+      "type": "npm",
+      "script": "build:win",
+      "problemMatcher": []
+    }
+  ]
+}

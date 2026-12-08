@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280" />
+    <link rel="icon" href="../src/renderer/src/assets/logo.webp" />
+    <title>Računi — PG Bojić MD (demo)</title>
+    <style>
+      .demo-traka {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        z-index: 30;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #fff7e6;
+        border: 1px solid #f0c36d;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        color: #5a4300;
+      }
+      .demo-traka button {
+        margin-left: 8px;
+        text-decoration: underline;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+      }
+      @media print {
+        .demo-traka {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="../src/web/main.ts"></script>
+  </body>
+</html>

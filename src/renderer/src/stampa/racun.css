@@ -1,0 +1,389 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Izgled odštampanog dokumenta (A4, uspravno). Isti CSS za pregled i za papir.
+   Učitava se samo u prozoru za štampu.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm 13mm;
+}
+
+.stampa-telo {
+  margin: 0;
+  background: #e6e8ec;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.stampa-root {
+  --r-plava: #0b3ea8;
+  --r-plava-tamna: #072a73;
+  --r-plava-svetla: #edf3fc;
+  --r-tekst: #15181e;
+  --r-siva: #5a6170;
+  --r-siva-svetla: #8a909c;
+  --r-linija: #d5dae2;
+  --r-linija-tamna: #9aa3b2;
+
+  font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: var(--r-tekst);
+  padding-bottom: 8mm;
+}
+
+.stampa-root .list {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 8mm auto;
+  padding: 12mm 14mm 13mm;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.stampa-root.samo-original .list.kopija {
+  display: none;
+}
+
+@media print {
+  .stampa-telo {
+    background: none;
+  }
+  .stampa-root {
+    padding: 0;
+  }
+  .stampa-root .list {
+    width: auto;
+    min-height: 271mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  .stampa-root .list:last-child {
+    break-after: auto;
+  }
+  .ne-stampaj {
+    display: none !important;
+  }
+}
+
+.stampa-root .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stampa-root .lbl {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-siva);
+}
+
+/* Zaglavlje */
+.stampa-root .zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 5mm;
+  border-bottom: 2pt solid var(--r-plava);
+}
+.stampa-root .izdavalac {
+  display: flex;
+  gap: 5mm;
+  align-items: center;
+}
+.stampa-root .logo {
+  width: 38mm;
+  height: auto;
+  display: block;
+}
+.stampa-root .izdavalac-naziv {
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--r-plava-tamna);
+}
+/* bez opisa ispod naziva: mali razmak do adrese */
+.stampa-root .izdavalac-naziv + .izdavalac-red {
+  margin-top: 1.5mm;
+}
+.stampa-root .izdavalac-opis {
+  margin: 1mm 0 2mm;
+}
+.stampa-root .izdavalac-red {
+  font-size: 9pt;
+}
+.stampa-root .izdavalac-red .k,
+.stampa-root .kupac-red .k {
+  color: var(--r-siva);
+  margin-right: 1.5mm;
+}
+.stampa-root .dok {
+  text-align: right;
+  min-width: 52mm;
+}
+.stampa-root .primerak {
+  display: inline-block;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--r-plava);
+  border: 1pt solid var(--r-plava);
+  border-radius: 1mm;
+  padding: 0.6mm 2mm 0.4mm;
+  margin-bottom: 3mm;
+}
+.stampa-root .dok-tip {
+  font-size: 27pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--r-plava-tamna);
+}
+.stampa-root .dok-broj {
+  margin-top: 1.5mm;
+  font-size: 14pt;
+  font-weight: 600;
+}
+.stampa-root .dok-broj .k {
+  font-size: 10pt;
+  font-weight: 400;
+  color: var(--r-siva);
+  margin-right: 1mm;
+}
+
+/* Kupac i podaci o dokumentu */
+.stampa-root .strane {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 6mm;
+  margin: 6mm 0 7mm;
+}
+.stampa-root .kupac {
+  border: 1pt solid var(--r-linija-tamna);
+  border-left: 3pt solid var(--r-plava);
+  border-radius: 1mm;
+  padding: 3mm 4mm 3.5mm;
+}
+.stampa-root .kupac-naziv {
+  margin: 1.2mm 0 0.8mm;
+  font-size: 12.5pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stampa-root .kupac-red {
+  font-size: 9.5pt;
+}
+.stampa-root .detalji {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 5mm;
+  row-gap: 1.6mm;
+  align-content: start;
+  padding-top: 1mm;
+}
+.stampa-root .detalji dt {
+  color: var(--r-siva);
+}
+.stampa-root .detalji dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Stavke */
+.stampa-root table {
+  border-collapse: collapse;
+}
+.stampa-root .stavke {
+  width: 100%;
+}
+.stampa-root .stavke thead {
+  display: table-header-group;
+}
+.stampa-root .stavke th {
+  background: var(--r-plava-svetla);
+  color: var(--r-plava-tamna);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 2mm 2mm 1.8mm;
+  border-top: 1pt solid var(--r-plava);
+  border-bottom: 1pt solid var(--r-plava);
+}
+.stampa-root .stavke td {
+  padding: 2.3mm 2mm;
+  border-bottom: 0.5pt solid var(--r-linija);
+  vertical-align: top;
+}
+.stampa-root .stavke tr {
+  break-inside: avoid;
+}
+.stampa-root .stavke .rb {
+  width: 10mm;
+  text-align: center;
+  color: var(--r-siva);
+}
+.stampa-root .stavke .sifra {
+  width: 18mm;
+  color: var(--r-siva);
+}
+.stampa-root .stavke .jm {
+  width: 13mm;
+}
+.stampa-root .stavke .br {
+  text-align: right;
+}
+.stampa-root .stavke .kol {
+  width: 22mm;
+}
+.stampa-root .stavke .cena {
+  width: 25mm;
+}
+.stampa-root .stavke .rabat {
+  width: 15mm;
+}
+.stampa-root .stavke .pdv {
+  width: 13mm;
+}
+.stampa-root .stavke .iznos {
+  width: 29mm;
+  font-weight: 600;
+}
+.stampa-root .stavke td.naziv {
+  font-weight: 600;
+}
+
+/* Obračun */
+.stampa-root .obracun {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  margin-top: 5mm;
+  break-inside: avoid;
+}
+.stampa-root .slovima {
+  flex: 1;
+  padding-top: 1.5mm;
+}
+.stampa-root .slovima-tekst {
+  margin-top: 1mm;
+  font-size: 10.5pt;
+}
+.stampa-root .zbir {
+  width: 78mm;
+}
+.stampa-root .zbir th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--r-siva);
+  padding: 1.2mm 3mm;
+}
+.stampa-root .zbir td {
+  text-align: right;
+  padding: 1.2mm 3mm;
+}
+.stampa-root .zbir tr.za-uplatu th,
+.stampa-root .zbir tr.za-uplatu td {
+  background: var(--r-plava);
+  color: #fff;
+  padding-top: 2.4mm;
+  padding-bottom: 2.2mm;
+}
+.stampa-root .zbir tr.za-uplatu th {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 8.5pt;
+}
+.stampa-root .zbir tr.za-uplatu td {
+  font-size: 13pt;
+  font-weight: 700;
+}
+.stampa-root .zbir tr.za-uplatu td .valuta {
+  font-size: 9pt;
+  font-weight: 600;
+  margin-left: 1mm;
+}
+
+/* Napomene */
+.stampa-root .napomene {
+  margin-top: 7mm;
+  padding-top: 3mm;
+  border-top: 0.5pt solid var(--r-linija);
+  font-size: 8.5pt;
+  color: var(--r-siva);
+  break-inside: avoid;
+}
+.stampa-root .napomene p {
+  margin: 0 0 1mm;
+}
+.stampa-root .napomene strong {
+  color: var(--r-tekst);
+  font-weight: 600;
+}
+
+/* Potpisi (na dnu lista) */
+.stampa-root .potpisi {
+  margin-top: auto;
+  padding-top: 14mm;
+  display: grid;
+  grid-template-columns: 1fr 34mm 1fr;
+  align-items: end;
+  gap: 8mm;
+  break-inside: avoid;
+}
+.stampa-root .potpis-ime {
+  min-height: 5mm;
+  margin: 1mm 0 9mm;
+  font-weight: 600;
+}
+.stampa-root .potpis-linija {
+  border-bottom: 0.75pt solid var(--r-tekst);
+}
+.stampa-root .potpis-sub {
+  margin-top: 1mm;
+  font-size: 7.5pt;
+  color: var(--r-siva-svetla);
+}
+.stampa-root .mp {
+  align-self: center;
+  justify-self: center;
+  width: 26mm;
+  height: 26mm;
+  border: 0.75pt dashed var(--r-linija-tamna);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 8pt;
+  letter-spacing: 0.1em;
+  color: var(--r-siva-svetla);
+}
+
+/* Storniran dokument: veliki žig preko lista */
+.stampa-root .storno-zig {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  border: 3pt solid rgba(180, 35, 24, 0.55);
+  color: rgba(180, 35, 24, 0.55);
+  border-radius: 3mm;
+  padding: 3mm 9mm;
+  font-size: 40pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}

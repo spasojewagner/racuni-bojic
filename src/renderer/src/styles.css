@@ -1,0 +1,58 @@
+/* source: klase se traže u ekranima i za Electron i za demo u browseru (root je tada web/) */
+@import 'tailwindcss' source('./');
+
+/* Boje iz loga gazdinstva; sve ostalo je tiho i čitko. */
+@theme {
+  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+
+  --color-plava-50: #eef3fd;
+  --color-plava-100: #dce6fb;
+  --color-plava-200: #b8cdf5;
+  --color-plava-300: #8eaeee;
+  --color-plava-500: #2259d6;
+  --color-plava-600: #0b3ea8;
+  --color-plava-700: #0a3489;
+  --color-plava-800: #082a6e;
+  --color-plava-900: #061e50;
+
+  --color-mleko: #f4f6f9;
+  --color-tinta: #1b2333;
+  --color-siva: #5c6678;
+  --color-linija: #dce2eb;
+  --color-zelena: #1d7a4e;
+  --color-crvena: #b42318;
+  --color-zuta: #8a5300;
+  --color-zuta-pozadina: #fff6e5;
+}
+
+/* Krupniji tekst za lakše čitanje (sve mere u rem rastu zajedno sa ovim). */
+html {
+  font-size: 17px;
+}
+
+body {
+  background: var(--color-mleko);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+.broj {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-plava-500);
+  outline-offset: 2px;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
